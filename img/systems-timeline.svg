@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 118" width="1000" height="118" role="img" aria-label="Timeline of the 15 score systems shown in the video, from 0.3 s to 232.7 s">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#3d3d3d}.n{font-size:13px;font-weight:600}.t{font-size:12px;fill:#6b6b6b}.c{font-size:12px;fill:#6b6b6b}</style>
+<text class="c" x="20" y="16">first bar of each line</text>
+<rect x="22.2" y="44" width="92.7" height="30" rx="4" fill="#257de0"><title>System 1: bars 1–6, on screen 0.3–23.3 s</title></rect>
+<text class="n" x="68.6" y="36" text-anchor="middle">1</text>
+<rect x="117.3" y="44" width="56.9" height="30" rx="4" fill="#7fb2ec"><title>System 2: bars 7–11, on screen 23.4–37.7 s</title></rect>
+<text class="n" x="145.8" y="36" text-anchor="middle">7</text>
+<rect x="176.6" y="44" width="66.7" height="30" rx="4" fill="#257de0"><title>System 3: bars 12–16, on screen 37.8–54.5 s</title></rect>
+<text class="n" x="210.0" y="36" text-anchor="middle">12</text>
+<rect x="245.8" y="44" width="64.3" height="30" rx="4" fill="#7fb2ec"><title>System 4: bars 17–22, on screen 54.6–70.7 s</title></rect>
+<text class="n" x="277.9" y="36" text-anchor="middle">17</text>
+<rect x="312.5" y="44" width="52.3" height="30" rx="4" fill="#257de0"><title>System 5: bars 23–25, on screen 70.8–84.0 s</title></rect>
+<text class="n" x="338.6" y="36" text-anchor="middle">23</text>
+<rect x="367.2" y="44" width="46.2" height="30" rx="4" fill="#7fb2ec"><title>System 6: bars 26–28, on screen 84.1–95.8 s</title></rect>
+<text class="n" x="390.3" y="36" text-anchor="middle">26</text>
+<rect x="415.8" y="44" width="51.5" height="30" rx="4" fill="#257de0"><title>System 7: bars 29–33, on screen 95.9–108.9 s</title></rect>
+<text class="n" x="441.5" y="36" text-anchor="middle">29</text>
+<rect x="469.7" y="44" width="51.5" height="30" rx="4" fill="#7fb2ec"><title>System 8: bars 34–37, on screen 109.0–122.0 s</title></rect>
+<text class="n" x="495.5" y="36" text-anchor="middle">34</text>
+<rect x="523.6" y="44" width="45.3" height="30" rx="4" fill="#257de0"><title>System 9: bars 38–41, on screen 122.1–133.6 s</title></rect>
+<text class="n" x="546.3" y="36" text-anchor="middle">38</text>
+<rect x="571.4" y="44" width="66.3" height="30" rx="4" fill="#7fb2ec"><title>System 10: bars 42–46, on screen 133.7–150.3 s</title></rect>
+<text class="n" x="604.6" y="36" text-anchor="middle">42</text>
+<rect x="640.1" y="44" width="58.5" height="30" rx="4" fill="#257de0"><title>System 11: bars 47–51, on screen 150.4–165.1 s</title></rect>
+<text class="n" x="669.4" y="36" text-anchor="middle">47</text>
+<rect x="701.1" y="44" width="55.6" height="30" rx="4" fill="#7fb2ec"><title>System 12: bars 52–55, on screen 165.2–179.2 s</title></rect>
+<text class="n" x="728.9" y="36" text-anchor="middle">52</text>
+<rect x="759.1" y="44" width="61.4" height="30" rx="4" fill="#257de0"><title>System 13: bars 56–60, on screen 179.3–194.7 s</title></rect>
+<text class="n" x="789.8" y="36" text-anchor="middle">56</text>
+<rect x="822.9" y="44" width="64.3" height="30" rx="4" fill="#7fb2ec"><title>System 14: bars 61–65, on screen 194.8–210.9 s</title></rect>
+<text class="n" x="855.1" y="36" text-anchor="middle">61</text>
+<rect x="889.6" y="44" width="87.3" height="30" rx="4" fill="#257de0"><title>System 15: bars 66–71, on screen 211.0–232.7 s</title></rect>
+<text class="n" x="933.3" y="36" text-anchor="middle">66</text>
+<line x1="20" y1="80" x2="980" y2="80" stroke="#c9c9c9" stroke-width="1"/>
+<line x1="20.0" y1="80" x2="20.0" y2="85" stroke="#c9c9c9"/><text class="t" x="20.0" y="100" text-anchor="middle">0:00</text>
+<line x1="143.5" y1="80" x2="143.5" y2="85" stroke="#c9c9c9"/><text class="t" x="143.5" y="100" text-anchor="middle">0:30</text>
+<line x1="267.0" y1="80" x2="267.0" y2="85" stroke="#c9c9c9"/><text class="t" x="267.0" y="100" text-anchor="middle">1:00</text>
+<line x1="390.5" y1="80" x2="390.5" y2="85" stroke="#c9c9c9"/><text class="t" x="390.5" y="100" text-anchor="middle">1:30</text>
+<line x1="514.0" y1="80" x2="514.0" y2="85" stroke="#c9c9c9"/><text class="t" x="514.0" y="100" text-anchor="middle">2:00</text>
+<line x1="637.5" y1="80" x2="637.5" y2="85" stroke="#c9c9c9"/><text class="t" x="637.5" y="100" text-anchor="middle">2:30</text>
+<line x1="761.0" y1="80" x2="761.0" y2="85" stroke="#c9c9c9"/><text class="t" x="761.0" y="100" text-anchor="middle">3:00</text>
+<line x1="884.5" y1="80" x2="884.5" y2="85" stroke="#c9c9c9"/><text class="t" x="884.5" y="100" text-anchor="middle">3:30</text>
+<text class="t" x="980" y="116" text-anchor="end">time in the video</text>
+</svg>

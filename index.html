@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compass and Guns: how the score was made</title>
+<meta name="description" content="How a piano arrangement of Thomas Newman's Compass and Guns was read out of a performance video, checked against the recording, and reshaped to feel like the orchestral original.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f6fd1'/><path d='M20 6v14.5a4 4 0 1 1-2-3.46V9.5l-7 1.6v11.4a4 4 0 1 1-2-3.46V8.2z' fill='white'/></svg>">
+</head>
+<body>
+
+<header>
+  <div class="col">
+    <p class="kicker">How it was made</p>
+    <h1>Compass and Guns, from a YouTube video to a finished score</h1>
+    <p class="lede">A piano arrangement of Thomas Newman’s music from <em>The Shawshank Redemption</em>. It was read note by note out of a performance video, checked against the recording, then reshaped to feel more like the orchestral original.</p>
+    <p class="meta">Arrangement by Joseph Weidinger and Devon Yanitski · Built with Claude in Claude Code · November 2026</p>
+  </div>
+  <nav class="toc col" aria-label="Contents">
+    <ol>
+      <li><a href="#start">Where it started</a></li>
+      <li><a href="#video">Finding the score in the video</a></li>
+      <li><a href="#reading">Reading the notes</a></li>
+      <li><a href="#engraving">Engraving</a></li>
+      <li><a href="#proofreading">Proofreading</a></li>
+      <li><a href="#models">Testing transcription models</a></li>
+      <li><a href="#orchestra">Comparing with the orchestra</a></li>
+      <li><a href="#changes">Reshaping the arrangement</a></li>
+      <li><a href="#pedal">Pedal and playback</a></li>
+      <li><a href="#final">The final score</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main>
+
+<section id="start">
+  <div class="col">
+    <p class="step">Step 1</p>
+    <h2>Where it started</h2>
+    <p>This began as a test of AI models that turn a recording into MIDI, the note data that notation software and synthesizers read. Five recordings went through each model. Only one of them, Joseph Weidinger’s piano performance of “Compass and Guns”, came with its sheet music: the video shows the score under the pianist’s hands, one line at a time.</p>
+    <p>That made the printed score a ground truth to measure the models against, provided it could be copied out exactly. The score built for that check turned into a project of its own, and finally into a new version of the arrangement.</p>
+    <p>Devon Yanitski directed the work and made every musical decision. Claude, Anthropic’s AI model, did the extraction, the analysis and the engraving, working in Claude Code on a Mac. Everything ran on that machine.</p>
+  </div>
+  <figure class="wide dark">
+    <img src="img/video-frame.jpg" width="1280" height="720" alt="A frame of the video: hands on a grand piano keyboard above a white panel showing one line of the piano score, bars 42 to 46">
+    <figcaption>A frame of the source video at 2:20. The panel at the bottom shows the line being played, here bars 42–46.</figcaption>
+  </figure>
+</section>
+
+<section id="video">
+  <div class="col">
+    <p class="step">Step 2</p>
+    <h2>Finding the score in the video</h2>
+    <p>The video is 3 minutes 53 seconds long at 720p. A script built with OpenCV, an image-processing library, went through it in two passes.</p>
+    <ol>
+      <li><strong>Find the panel.</strong> Every third frame (10 per second), it scans upward from the bottom edge for rows that are mostly white. Where those rows stop is the top of the score panel. Columns that are mostly white give its left and right edges.</li>
+      <li><strong>Notice when the line changes.</strong> Each panel is shrunk to a 320 × 80 thumbnail. While the thumbnails stay nearly identical and the panel doesn’t move, the same line is on screen. A new line starts when either changes. Anything shown for less than 0.8 s is discarded as a transition.</li>
+      <li><strong>Make one clean image per line.</strong> For each line, up to 90 frames (3 s) are stacked, skipping the 0.15 s at each end where the picture may be changing. The per-pixel median of the stack is saved, which evens out the speckle that video compression adds.</li>
+    </ol>
+  </div>
+  <figure class="wide dark">
+    <img src="img/panel-detected.jpg" width="1280" height="720" alt="The same video frame with the detected score panel outlined in blue">
+    <figcaption>The frame at 0:40, with the detected panel outlined. The panel never moved during the video, so the line changes were easy to find.</figcaption>
+  </figure>
+  <div class="col">
+    <p>The result was 15 lines covering all 71 bars, with no gaps between them. The first is on screen from 0.3 s and the last until 232.7 s. Each line’s screen time was saved too. It was used later to check that the score had been lined up with the recording correctly.</p>
+  </div>
+  <figure class="wide">
+    <div class="frame"><img src="img/systems-timeline.svg" width="1000" height="118" alt="Timeline of the 15 lines of score in the video. Each lasts between 11.5 and 23 seconds. They start at bars 1, 7, 12, 17, 23, 26, 29, 34, 38, 42, 47, 52, 56, 61 and 66."></div>
+    <figcaption><strong>When each line is on screen.</strong> Each block is one line of score, labelled with the bar it starts on. Lines stay up for 11.5–23 s.</figcaption>
+  </figure>
+  <figure class="wide">
+    <div class="frame"><img src="img/system-03.png" width="1194" height="316" alt="The extracted image of line 3 of the score, bars 12 to 16"></div>
+    <figcaption>One extracted line (bars 12–16), cropped to the panel. All the reading in the next step was done from images like this.</figcaption>
+  </figure>
+</section>
+
+<section id="reading">
+  <div class="col">
+    <p class="step">Step 3</p>
+    <h2>Reading the notes</h2>
+    <p>The panel images are small, about 1,200 pixels wide for a whole line of two staves. Counting ledger lines by eye at that size is how pitches get misread. So every line was enlarged three to nine times and each staff line and space labelled with its pitch, in both treble and bass clef, because the left hand switches between them.</p>
+  </div>
+  <figure class="wide" style="max-width: 46rem">
+    <div class="frame"><img src="img/labelled-zoom.png" width="1200" height="790" alt="Bars 17 and 18 enlarged, with every staff line and space labelled on the right with its treble-clef and bass-clef pitch"></div>
+    <figcaption>Bars 17–18 enlarged, with every line and space labelled (T = treble clef, B = bass clef). The pale naturals in parentheses are courtesy accidentals in the original.</figcaption>
+  </figure>
+  <div class="col">
+    <p>As a second, independent reader, the score images also went through Audiveris 5.11, an open-source optical music recognition program. Audiveris got most pitches right, but in about a third of the bars it dropped notes from chords or grouped rhythms wrongly. So it served as a cross-check: wherever it disagreed with the manual reading, the enlarged image settled it.</p>
+    <p>The notes went into a plain-text file, one bar per line, that a script turns into notation:</p>
+<pre><code><span class="c">// bar | right hand | left hand</span>
+m12 time=3/4 | RH: A4/h A4/q | LH: [A3 E4]/h.
+m13 time=4/4 | RH: B4/q C5/h B4/q~ | LH: clef=F [G3 D4]/q [F3 D4]/h [G3 D4]/q~
+m14 | RH: B4/h [F#4 A4]/h~ | LH: [G3 D4]/h [D3 A3]/h~</code></pre>
+    <p>A note is a pitch and a duration (<code>A4/h</code> is a half-note A), brackets make a chord, and <code>~</code> ties a note to the next. The format also covers dynamics, hairpins, slurs, tremolos, arpeggios, tempo marks and pedalling. Before writing anything, the script checks the file:</p>
+    <ul>
+      <li>every bar’s notes must add up to its time signature, in every voice;</li>
+      <li>every tie must land on a note of the same pitch;</li>
+      <li>no pitch may be written twice at the same moment.</li>
+    </ul>
+    <p>The bar numbers printed in the video (7, 12, 17, 26, 29, 34, 38, 42, 47, 52, 56 and 61) all match the transcription’s.</p>
+  </div>
+</section>
+
+<section id="engraving">
+  <div class="col">
+    <p class="step">Step 4</p>
+    <h2>Engraving</h2>
+    <p>The script writes MusicXML, the standard exchange format for notation. MuseScore 4’s command-line tool turns that into a MuseScore file, and the PDF, MIDI and MusicXML exports come from that file. A few things needed care:</p>
+    <ul>
+      <li><strong>Same lines as the video.</strong> The staff size was set to 6.3 mm (MuseScore’s default is 7 mm), so every line of the engraved score holds the same bars as the matching line in the video. That makes the two easy to compare.</li>
+      <li><strong>Tremolo strokes.</strong> The A3–A4 tremolo that opens the piece has its three strokes between the two notes in the original. MuseScore draws them above. MusicXML has no way to say where strokes go, so a second script edits their position directly inside the MuseScore file, worked out from each tremolo’s notes and the clef.</li>
+      <li><strong>Small engraving fixes.</strong> Crescendo wedges that MuseScore drew flat, credits that overlapped, and a tempo mark that slipped between the staves were each fixed in the generator, so a rebuild never brings them back.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="proofreading">
+  <div class="col">
+    <p class="step">Step 5</p>
+    <h2>Proofreading</h2>
+    <p>To check the engraving against the source, a review page puts each line from the video directly above the same line of the engraved PDF, for all 15 lines. Devon read through it and raised a few points:</p>
+  </div>
+  <figure class="wide">
+    <div class="frame pair">
+      <p class="label">From the video</p>
+      <img src="img/review-line13-video.png" width="1400" height="300" alt="Line 13 of the score, bars 56 to 60, as shown in the video">
+      <p class="label">Engraved from the transcription</p>
+      <img src="img/review-line13-pdf.png" width="1400" height="276" alt="The same line as engraved by MuseScore from the transcription">
+    </div>
+    <figcaption>Line 13 (bars 56–60) on the review page. The notes match; the spacing and stem directions are MuseScore’s. The arpeggio in bar 60 is the one that had to reach the top note.</figcaption>
+  </figure>
+  <div class="col">
+    <ul>
+      <li><strong>Missing naturals.</strong> The original prints some courtesy accidentals in parentheses, as reminders. MuseScore follows its own rules for these, so a few don’t appear. The notes are the same; only the reminders differ.</li>
+      <li><strong>A short arpeggio.</strong> On line 13 the wavy arpeggio line should reach the top note of the chord. Fixed.</li>
+      <li><strong>Tremolo position.</strong> The strokes should sit between the two notes, as described in step 4. Fixed.</li>
+      <li><strong>The <em>ad lib.</em> bars.</strong> The printed score shows rests under an arrow, and the pianist loosely repeats the bar before. Devon asked for those bars to be written out as repeats, a deliberate departure from the printed score.</li>
+      <li><strong>A quarter rest in bar 38.</strong> Devon asked whether it was musically valid. It is. The left hand is written as two voices on one staff, and each must fill the bar on its own. The lower voice’s notes last three beats, so a rest fills the fourth while the upper voice plays on.</li>
+    </ul>
+    <p>The credit was set to read “arr. Joseph Weidinger and Devon Yanitski”.</p>
+  </div>
+</section>
+
+<section id="models">
+  <div class="col">
+    <p class="step">Step 6</p>
+    <h2>Testing transcription models against the score</h2>
+    <p>Before the score could grade the models, it had to be placed on the recording’s timeline, because a pianist doesn’t play at the metronome mark. The score was aligned to the audio with synctoolbox, which matches harmony and note-onset features using dynamic time warping. The alignment never sees any model’s output.</p>
+    <p>It was checked against the video: each line’s first bar lands while that line is on screen, 0.3–1.9 s after it appears. Each model’s notes were then compared with the aligned score: a detected note counts as correct if its pitch matches exactly and it starts within 50 ms of the score’s note.</p>
+  </div>
+  <div class="wide" style="max-width: 52rem">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Kind</th><th>F1 against the score</th></tr></thead>
+        <tbody>
+          <tr><td>Transkun V2</td><td>Piano transcription</td><td><div class="f1"><div class="track"><div class="fill" style="width:86.9%"></div></div><span class="v">0.869</span></div></td></tr>
+          <tr><td>Aria-AMT</td><td>Piano transcription</td><td><div class="f1"><div class="track"><div class="fill" style="width:86.7%"></div></div><span class="v">0.867</span></div></td></tr>
+          <tr><td>YourMT3+</td><td>Multi-instrument transcription</td><td><div class="f1"><div class="track"><div class="fill" style="width:84.8%"></div></div><span class="v">0.848</span></div></td></tr>
+          <tr><td>MuScriptor-large, piano hint</td><td>Multi-instrument transcription</td><td><div class="f1"><div class="track"><div class="fill" style="width:82.0%"></div></div><span class="v">0.820</span></div></td></tr>
+          <tr><td>MuScriptor-large</td><td>Multi-instrument transcription</td><td><div class="f1"><div class="track"><div class="fill" style="width:81.8%"></div></div><span class="v">0.818</span></div></td></tr>
+          <tr><td>Etude</td><td>Piano <em>cover</em> generator</td><td><div class="f1"><div class="track"><div class="fill" style="width:37.8%"></div></div><span class="v">0.378</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>F1 combines missed notes and extra notes into one number, where 1.0 is perfect. Measured on 458 notes, leaving out the freely played intro and ending and the tremolo notes. Each model’s own constant timing offset (up to 20 ms) was removed first; a looser ±100 ms window with no correction gives the same order. Two more MuScriptor settings scored 0.807 and 0.815.</figcaption>
+  </div>
+  <div class="col">
+    <p>Two things stood out:</p>
+    <ul>
+      <li><strong>MuScriptor’s MIDI files are late on purpose.</strong> Its MIDI writer shifts every note so that bar 1 starts on the first beat it detects, 0.66 s on this song. Scored straight from its MIDI files, it gets an F1 near zero. Its raw note times line up with the audio, and those are what was scored.</li>
+      <li><strong>Etude isn’t trying to transcribe.</strong> It writes a new piano cover of the music, so a low score is expected.</li>
+    </ul>
+    <h3>A viewer to see the differences</h3>
+    <p>Numbers don’t show <em>where</em> the models disagree, so Devon asked for a piano-roll viewer: a keyboard on the left, notes scrolling right to left, every transcription switchable, and everything playable in sync with the original recording. The closest projects on GitHub each handle one MIDI file, and none plays the recording alongside, so Claude built a small one. It is plain JavaScript drawing on a canvas, with all the audio on one Web Audio clock so the tracks stay in sync.</p>
+  </div>
+  <figure class="wide dark">
+    <img src="img/viewer.jpg" width="1800" height="915" alt="The piano-roll viewer: a keyboard on the left, the score's notes as white outlines, each model's notes as coloured bars in lanes, and a panel on the right listing the transcriptions with their F1 scores">
+    <figcaption>The viewer at 2:09. White outlines are the score; inside each, one thin lane per model (MuScriptor blue, Transkun orange, Aria-AMT green). The pink notes are Etude’s cover, which mostly sit where the score has none.</figcaption>
+  </figure>
+</section>
+
+<section id="orchestra">
+  <div class="col">
+    <p class="step">Step 7</p>
+    <h2>Comparing with the orchestra</h2>
+    <p>With the score finished, Devon listened to the original soundtrack, played by an orchestra, and felt the piano version was missing something. The ask was specific: <q>Not in terms of notes, but rather the feel.</q></p>
+    <p>Claude can’t hear. But much of what we call feel can be measured: how loud each bar is, where in the register the sound sits, how long it rings, and how the tempo moves. And a spectrogram turns sound into a picture, which Claude can read. Devon supplied the orchestral recording and a piano version, with one rule: <q>Don’t make any edits, just propose changes which I will approve.</q></p>
+    <h3>Lining the recordings up bar by bar</h3>
+    <p>To compare bar 38 with bar 38, both recordings needed bar positions. The score was aligned to the piano playback, and the piano playback to the orchestra, with the same feature-matching method as before. As a cross-check, the score was also aligned to the orchestra directly. The piano file turned out to hold exactly 75.0 beats per minute throughout, so it was treated as what it was: a computer playback of the score.</p>
+  </div>
+  <figure class="wide dark">
+    <img src="img/spectrogram-overview.jpg" width="1800" height="736" alt="Two spectrograms stacked, orchestra on top and piano below, pitch from C1 to C8 against time. The orchestra shows long continuous horizontal bands and strong low notes; the piano shows short vertical attacks that fade.">
+    <figcaption><strong>The whole piece as sound.</strong> Pitch runs up the side (log scale, labelled by octave) and brightness is loudness. Both use the same scales. The orchestra (top) is made of long unbroken bands, with a drone running under almost everything. The piano (bottom) is a series of strikes that fade.</figcaption>
+  </figure>
+  <figure class="wide dark">
+    <img src="img/spectrogram-bars-32-41.jpg" width="1800" height="818" alt="Spectrograms of bars 32 to 41 with bar lines, orchestra above and piano below. In bars 38 to 40 the orchestra has bright bands near G1, D2 and C2 that the piano lacks.">
+    <figcaption><strong>Bars 32–41, the climb to the climax,</strong> with the bar lines drawn on both. From bar 38 the orchestra’s brightest energy is low in the bass, around G1 to A2, and it never lets go. The piano’s chords strike and decay, and almost nothing sounds below C2.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Four measurements, bar by bar</h3>
+    <p>The spectrograms suggested where to look; measurements put numbers on it. For every bar of both recordings:</p>
+    <ul>
+      <li><strong>Loudness</strong>, A-weighted, in dB below that recording’s own loudest bar, so the two can be compared despite being mastered differently;</li>
+      <li><strong>Bass weight</strong>, the share of sound energy below C3, and the same for high notes above C6;</li>
+      <li><strong>Sustain</strong>, the share of the bar spent within 6 dB of the bar’s peak, which separates held sound from struck-and-fading sound;</li>
+      <li><strong>Tempo</strong> for each section, from the aligned bar times.</li>
+    </ul>
+  </div>
+  <figure class="wide">
+    <div class="frame"><img src="img/measurements.png" width="1650" height="1320" alt="Four stacked line charts across bars 1 to 71 comparing orchestra (blue) and piano (orange): loudness, bass weight, sustain, and tempo by section"></div>
+    <figcaption>The four measurements across the piece. Orchestra in blue, the piano score’s playback in orange. Letters A–F are the score’s rehearsal sections.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>What they showed</h3>
+    <p>The notes were right and the overall tempo was close. The differences were in how the sound behaves:</p>
+    <ul>
+      <li><strong>The orchestra never stops sounding.</strong> Through bars 32–46 it stays near its peak for about 80% of each bar; the piano for about 20%. A soft drone on A and E runs under almost the whole piece.</li>
+      <li><strong>Its weight is in the bass.</strong> In bars 38–45, 45–89% of the orchestra’s energy is below C3, against 3–15% for the piano. The bass is doubled an octave lower.</li>
+      <li><strong>Its quiet passages are much quieter.</strong> The intro fades in from silence, and section D is little more than the drone. In the piano playback, section D was as loud as the climax.</li>
+      <li><strong>The climax arrives and leaves gradually.</strong> The orchestra is within 1 dB of its peak a bar early, at bar 39, and is still loud at bars 44–45. The piano jumped 7 dB at bar 40 and dropped suddenly at bar 44.</li>
+      <li><strong>Time stretches.</strong> The intro lasts 28.5 s against 16 s, and two passages run slower, at about 66–67 beats per minute against 75.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="changes">
+  <div class="col">
+    <p class="step">Step 8</p>
+    <h2>Reshaping the arrangement</h2>
+    <p>Each finding became a proposed change, with the measurement behind it, and none of them altered the melody or the harmony. Devon’s answer: <q>Keep the current version, but make a new score with all of your proposed changes.</q> The changes in the final score, grouped by what they do:</p>
+  </div>
+  <div class="wide" style="max-width: 52rem">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bars</th><th>Change</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3"><strong>Dynamics</strong></td></tr>
+          <tr><td class="bars">1–5</td><td>Starts <em>ppp</em> and swells into bar 6</td><td>The orchestra fades in from silence</td></tr>
+          <tr><td class="bars">36–40</td><td>Crescendo from bar 36, <em>f</em> by bar 38, peak at bar 40</td><td>The orchestra is near full volume a bar before the peak</td></tr>
+          <tr><td class="bars">44–47</td><td><em>mf</em> after the peak instead of <em>p</em>, then a diminuendo</td><td>The orchestra stays loud after the climax</td></tr>
+          <tr><td class="bars">48–53</td><td><em>ppp</em> throughout section D</td><td>Here the orchestra is only the soft drone</td></tr>
+          <tr><td colspan="3"><strong>Weight</strong></td></tr>
+          <tr><td class="bars">38–40, 42–44, 56</td><td>Bass doubled an octave lower (down to C1), as rolled chords</td><td>Most of the orchestra’s energy is in the low octave here</td></tr>
+          <tr><td class="bars">56–57</td><td>C2 added under the bass C3</td><td>C2 is the stronger of the two in the orchestra</td></tr>
+          <tr><td colspan="3"><strong>Sustain</strong></td></tr>
+          <tr><td class="bars">35, 43, 44</td><td>Left-hand chord struck again on beat 3</td><td>The orchestra holds; a piano chord fades</td></tr>
+          <tr><td class="bars">intro, 48–53, 66–71</td><td><em>l.v.</em> (let ring), one pedal across each passage</td><td>The drone notes ring continuously</td></tr>
+          <tr><td class="bars">65</td><td>A soft echo of the opening tremolo under the held chord</td><td>The piano fell silent where the orchestra still sounds</td></tr>
+          <tr><td colspan="3"><strong>Colour</strong></td></tr>
+          <tr><td class="bars">23–28</td><td>A soft held note above the melody: A6, then E6</td><td>17–43% of the orchestra’s energy is above C6 here; the piano’s was 4–6%</td></tr>
+          <tr><td colspan="3"><strong>Time</strong></td></tr>
+          <tr><td class="bars">intro</td><td>Bars 2–5 played twice, written out as four extra uncounted bars</td><td>The intro now lasts 28.8 s; the orchestra’s lasts 28.5 s</td></tr>
+          <tr><td class="bars">12, 23, 32, 40</td><td>Tempo marks: <em>Poco meno mosso</em> ♩ = 66, <em>A tempo</em> ♩ = 75, <em>Largamente</em> ♩ = 66, <em>Poco più mosso</em> ♩ = 78</td><td>The orchestra’s section tempos are 66, 74, 67 and 80</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <figure class="wide">
+    <div class="frame pair">
+      <p class="label">Bars 38–41 in the video</p>
+      <img src="img/system-09.png" width="1183" height="286" alt="Bars 38 to 41 as printed in the video">
+      <p class="label">Bars 38–41 in the final score</p>
+      <img src="img/score-bars-38-41.png" width="1560" height="415" alt="Bars 38 to 41 in the final score, with bass notes doubled an octave lower as rolled chords, a tempo mark, louder dynamics and a pedal line">
+    </div>
+    <figcaption><strong>The climax, before and after.</strong> Same melody and harmony. The final score adds the low octave in the left hand as rolled chords, louder dynamics through the climb, <em>Poco più mosso</em> at bar 40, and a pedal line along the bottom.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Did it move closer?</h3>
+    <p>To check, both versions of the score were played back through MuseScore and measured exactly as the orchestra had been. Every measure moved toward the orchestra:</p>
+  </div>
+  <div class="wide" style="max-width: 52rem">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Measure</th><th class="num">Orchestra</th><th class="num">Video’s score</th><th class="num">Final score</th></tr></thead>
+        <tbody>
+          <tr><td>Intro length</td><td class="num">28.5 s</td><td class="num">16.0 s</td><td class="num">28.8 s</td></tr>
+          <tr><td>Intro loudness, bars 2–5 (dB below loudest bar)</td><td class="num">−26.6</td><td class="num">−12.9</td><td class="num">−20.9</td></tr>
+          <tr><td>The build, bars 37–39</td><td class="num">−3.3</td><td class="num">−6.9</td><td class="num">−4.4</td></tr>
+          <tr><td>After the peak, bars 44–45</td><td class="num">−6.8</td><td class="num">−16.0</td><td class="num">−7.6</td></tr>
+          <tr><td>Section D, bars 49–53</td><td class="num">−21.7</td><td class="num">−4.0</td><td class="num">−26.2</td></tr>
+          <tr><td>Bass weight in the loudest bars (% of energy below C3)</td><td class="num">66.8</td><td class="num">7.3</td><td class="num">11.6</td></tr>
+          <tr><td>Sustain in the held bars (% of bar near its peak)</td><td class="num">77.3</td><td class="num">20.7</td><td class="num">34.6</td></tr>
+          <tr><td>High notes, bars 23–27 (% of energy above C6)</td><td class="num">29.7</td><td class="num">4.8</td><td class="num">14.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Measured on MuseScore’s built-in piano, before the final hand edits described below. Bass weight and sustain close only part of the gap, and always will: a piano note fades, and a string section’s doesn’t.</figcaption>
+  </div>
+</section>
+
+<section id="pedal">
+  <div class="col">
+    <p class="step">Step 9</p>
+    <h2>Pedal, playback and the last revisions</h2>
+    <p>The printed score only says “lots of pedaling throughout”. Devon noticed that the new version talked about pedalling, but MuseScore wasn’t actually pedalling on playback. So the pedalling became real pedal marks in the score, which MuseScore plays: a press at each change of harmony, each one releasing the last, and a single held pedal across the intro, section D and the ending. In MuseScore’s MIDI export, every press lands within 4 ms of where it is written.</p>
+    <div class="note">
+      <p><strong>A playback bug, worked around.</strong> The intro’s second pass was first written with a repeat sign. MuseScore’s MIDI export doesn’t shift pedal marks for repeats, so every pedal change after the repeat came out 12.8 s early. The second pass is now written out as four extra bars that aren’t counted, so bar 6 is still bar 6.</p>
+    </div>
+    <p>The pedal still sounded weak. Measuring MuseScore’s basic built-in piano showed why: a held chord is 13 dB quieter after half a second and 26 dB quieter after 1.5 s, so there is little left for the pedal to sustain. The fix was a better piano sound rather than more pedal. Devon switched the score to Muse Keys, a sampled grand piano whose notes ring far longer.</p>
+    <h3>Devon’s revisions</h3>
+    <p>Listening to the new version, Devon asked for several changes:</p>
+    <ul>
+      <li><strong>Fewer tremolos.</strong> Some of the proposed changes had added tremolos: soft echoes of the opening tremolo in bars 8 and 11, and bass-octave tremolos in bars 39, 40 and 42. To Devon they “feel out of place”, so they were removed. The low octaves stayed, as rolled chords.</li>
+      <li><strong>Longer pedals in section A.</strong> Bars 6–22 change pedal once per phrase instead of at every chord, so each phrase’s chords ring together.</li>
+      <li><strong>Part F like the opening.</strong> The ending’s dotted rhythm over half notes “feels a bit swingy”, which the original is not. It now uses the opening’s even figure over the A3–A4 tremolo.</li>
+      <li><strong>A louder peak.</strong> Bar 40 went from <em>ff</em> to <em>fff</em>.</li>
+      <li><strong>An unstretched last page.</strong> The last page’s lines now sit as close together as on the full pages, leaving the bottom of the page empty instead of spreading the lines out.</li>
+    </ul>
+  </div>
+  <figure class="wide">
+    <div class="frame pair">
+      <p class="label">Part F in the video</p>
+      <img src="img/system-15.png" width="1186" height="289" alt="Part F, bars 66 to 71, as printed in the video">
+      <p class="label">Part F in the final score</p>
+      <img src="img/score-bars-66-71.png" width="1560" height="325" alt="Part F in the final score: the G, F sharp, E figure in even notes over the A3 to A4 tremolo, fading from ppp to pppp under one held pedal">
+    </div>
+    <figcaption><strong>Part F, before and after.</strong> In the video only bar 66 is written out, a dotted figure over half notes, and the pianist improvises the rest. The final score brings back the opening’s texture: the G–F♯–E figure in even notes over the A3–A4 tremolo, written out in every bar, fading from <em>ppp</em> to <em>pppp</em> under one held pedal.</figcaption>
+  </figure>
+  <div class="col">
+    <p>Last, Devon asked for the version not to be labelled as an “orchestral feel” variant: <q>This is just THE version.</q> Devon then made the final touches by hand in MuseScore: the credit lines, the dynamics of the climb to bar 40, and the choice of Muse Keys’ “Soft Piano” sound. The build script now refuses to overwrite a score that has been edited in MuseScore, so those touches can’t be lost to a rebuild.</p>
+  </div>
+</section>
+
+<section id="final">
+  <div class="col">
+    <p class="step">Step 10</p>
+    <h2>The final score</h2>
+    <p>Three pages, 71 numbered bars plus the four extra intro bars, in MuseScore, PDF, MusicXML and MIDI. The melody and harmony are Joseph Weidinger’s arrangement as played in the video. What changed is how the piece breathes: where it is quiet, where it is heavy, how long it rings, and when it slows down.</p>
+  </div>
+  <figure class="wide">
+    <div class="frame"><img src="img/score-opening.png" width="1580" height="870" alt="The opening of the final score: title, credits, and the first two lines, with the A3 to A4 tremolo, the G, F sharp, E figure, ad lib. marking and a pedal line"></div>
+    <figcaption>The opening of the final score. The intro now plays bars 2–5 twice and swells from <em>ppp</em> into section A, on a single held pedal.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Tools</h3>
+    <ul>
+      <li><strong>Claude</strong> in <strong>Claude Code</strong>, on an Apple Silicon Mac</li>
+      <li><strong>Video and images:</strong> ffmpeg, OpenCV, Audiveris 5.11</li>
+      <li><strong>Notation:</strong> a custom text-to-MusicXML script, MuseScore 4.7 and Muse Keys</li>
+      <li><strong>Alignment and scoring:</strong> synctoolbox, mir_eval</li>
+      <li><strong>Audio analysis:</strong> librosa, matplotlib</li>
+      <li><strong>Transcription models:</strong> Transkun V2, Aria-AMT, YourMT3+, MuScriptor-large, Etude</li>
+      <li><strong>Viewer:</strong> plain JavaScript, canvas and Web Audio</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="col">
+    <p>“Compass and Guns” is by Thomas Newman, from the score of <em>The Shawshank Redemption</em> (1994). The piano arrangement is Joseph Weidinger’s, from the performance video, revised as described here with Devon Yanitski. Excerpts of the score and video appear on this page only to show how the work was done. The full score, the MIDI files and the recordings are not published here.</p>
+    <p>Written with Claude.</p>
+  </div>
+</footer>
+
+</body>
+</html>
