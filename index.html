@@ -23,11 +23,9 @@
       <li><a href="#video">Finding the score in the video</a></li>
       <li><a href="#reading">Reading the notes</a></li>
       <li><a href="#engraving">Engraving</a></li>
-      <li><a href="#proofreading">Proofreading</a></li>
       <li><a href="#models">Testing transcription models</a></li>
       <li><a href="#orchestra">Comparing with the orchestra</a></li>
       <li><a href="#changes">Reshaping the arrangement</a></li>
-      <li><a href="#pedal">Pedal and playback</a></li>
       <li><a href="#final">The final score</a></li>
     </ol>
   </nav>
@@ -117,36 +115,10 @@ m14 | RH: B4/h [F#4 A4]/h~ | LH: [G3 D4]/h [D3 A3]/h~</code></pre>
   </div>
 </section>
 
-<section id="proofreading">
-  <div class="col">
-    <p class="step">Step 5</p>
-    <h2>Proofreading</h2>
-    <p>To check the engraving against the source, a review page puts each line from the video directly above the same line of the engraved PDF, for all 15 lines. Devon read through it and raised a few points:</p>
-  </div>
-  <figure class="wide">
-    <div class="frame pair">
-      <p class="label">From the video</p>
-      <img src="img/review-line13-video.png" width="1400" height="300" alt="Line 13 of the score, bars 56 to 60, as shown in the video">
-      <p class="label">Engraved from the transcription</p>
-      <img src="img/review-line13-pdf.png" width="1400" height="276" alt="The same line as engraved by MuseScore from the transcription">
-    </div>
-    <figcaption>Line 13 (bars 56–60) on the review page. The notes match; the spacing and stem directions are MuseScore’s. The arpeggio in bar 60 is the one that had to reach the top note.</figcaption>
-  </figure>
-  <div class="col">
-    <ul>
-      <li><strong>Missing naturals.</strong> The original prints some courtesy accidentals in parentheses, as reminders. MuseScore follows its own rules for these, so a few don’t appear. The notes are the same; only the reminders differ.</li>
-      <li><strong>A short arpeggio.</strong> On line 13 the wavy arpeggio line should reach the top note of the chord. Fixed.</li>
-      <li><strong>Tremolo position.</strong> The strokes should sit between the two notes, as described in step 4. Fixed.</li>
-      <li><strong>The <em>ad lib.</em> bars.</strong> The printed score shows rests under an arrow, and the pianist loosely repeats the bar before. Devon asked for those bars to be written out as repeats, a deliberate departure from the printed score.</li>
-      <li><strong>A quarter rest in bar 38.</strong> Devon asked whether it was musically valid. It is. The left hand is written as two voices on one staff, and each must fill the bar on its own. The lower voice’s notes last three beats, so a rest fills the fourth while the upper voice plays on.</li>
-    </ul>
-    <p>The credit was set to read “arr. Joseph Weidinger and Devon Yanitski”.</p>
-  </div>
-</section>
 
 <section id="models">
   <div class="col">
-    <p class="step">Step 6</p>
+    <p class="step">Step 5</p>
     <h2>Testing transcription models against the score</h2>
     <p>Before the score could grade the models, it had to be placed on the recording’s timeline, because a pianist doesn’t play at the metronome mark. The score was aligned to the audio with synctoolbox, which matches harmony and note-onset features using dynamic time warping. The alignment never sees any model’s output.</p>
     <p>It was checked against the video: each line’s first bar lands while that line is on screen, 0.3–1.9 s after it appears. Each model’s notes were then compared with the aligned score: a detected note counts as correct if its pitch matches exactly and it starts within 50 ms of the score’s note.</p>
@@ -184,7 +156,7 @@ m14 | RH: B4/h [F#4 A4]/h~ | LH: [G3 D4]/h [D3 A3]/h~</code></pre>
 
 <section id="orchestra">
   <div class="col">
-    <p class="step">Step 7</p>
+    <p class="step">Step 6</p>
     <h2>Comparing with the orchestra</h2>
     <p>With the score finished, Devon listened to the original soundtrack, played by an orchestra, and felt the piano version was missing something. The ask was specific: <q>Not in terms of notes, but rather the feel.</q></p>
     <p>Claude can’t hear. But much of what we call feel can be measured: how loud each bar is, where in the register the sound sits, how long it rings, and how the tempo moves. And a spectrogram turns sound into a picture, which Claude can read. Devon supplied the orchestral recording and a piano version, with one rule: <q>Don’t make any edits, just propose changes which I will approve.</q></p>
@@ -228,9 +200,9 @@ m14 | RH: B4/h [F#4 A4]/h~ | LH: [G3 D4]/h [D3 A3]/h~</code></pre>
 
 <section id="changes">
   <div class="col">
-    <p class="step">Step 8</p>
+    <p class="step">Step 7</p>
     <h2>Reshaping the arrangement</h2>
-    <p>Each finding became a proposed change, with the measurement behind it, and none of them altered the melody or the harmony. Devon’s answer: <q>Keep the current version, but make a new score with all of your proposed changes.</q> The changes in the final score, grouped by what they do:</p>
+    <p>Each finding became a proposed change, with the measurement behind it, and none of them altered the melody or the harmony. The changes in the final score, grouped by what they do:</p>
   </div>
   <div class="wide" style="max-width: 52rem">
     <div class="table-wrap">
@@ -287,46 +259,14 @@ m14 | RH: B4/h [F#4 A4]/h~ | LH: [G3 D4]/h [D3 A3]/h~</code></pre>
         </tbody>
       </table>
     </div>
-    <figcaption>Measured on MuseScore’s built-in piano, before the final hand edits described below. Bass weight and sustain close only part of the gap, and always will: a piano note fades, and a string section’s doesn’t.</figcaption>
+    <figcaption>Measured on MuseScore’s built-in piano, before the last dynamics were adjusted by hand. Bass weight and sustain close only part of the gap, and always will: a piano note fades, and a string section’s doesn’t.</figcaption>
   </div>
 </section>
 
-<section id="pedal">
-  <div class="col">
-    <p class="step">Step 9</p>
-    <h2>Pedal, playback and the last revisions</h2>
-    <p>The printed score only says “lots of pedaling throughout”. Devon noticed that the new version talked about pedalling, but MuseScore wasn’t actually pedalling on playback. So the pedalling became real pedal marks in the score, which MuseScore plays: a press at each change of harmony, each one releasing the last, and a single held pedal across the intro, section D and the ending. In MuseScore’s MIDI export, every press lands within 4 ms of where it is written.</p>
-    <div class="note">
-      <p><strong>A playback bug, worked around.</strong> The intro’s second pass was first written with a repeat sign. MuseScore’s MIDI export doesn’t shift pedal marks for repeats, so every pedal change after the repeat came out 12.8 s early. The second pass is now written out as four extra bars that aren’t counted, so bar 6 is still bar 6.</p>
-    </div>
-    <p>The pedal still sounded weak. Measuring MuseScore’s basic built-in piano showed why: a held chord is 13 dB quieter after half a second and 26 dB quieter after 1.5 s, so there is little left for the pedal to sustain. The fix was a better piano sound rather than more pedal. Devon switched the score to Muse Keys, a sampled grand piano whose notes ring far longer.</p>
-    <h3>Devon’s revisions</h3>
-    <p>Listening to the new version, Devon asked for several changes:</p>
-    <ul>
-      <li><strong>Fewer tremolos.</strong> Some of the proposed changes had added tremolos: soft echoes of the opening tremolo in bars 8 and 11, and bass-octave tremolos in bars 39, 40 and 42. To Devon they “feel out of place”, so they were removed. The low octaves stayed, as rolled chords.</li>
-      <li><strong>Longer pedals in section A.</strong> Bars 6–22 change pedal once per phrase instead of at every chord, so each phrase’s chords ring together.</li>
-      <li><strong>Part F like the opening.</strong> The ending’s dotted rhythm over half notes “feels a bit swingy”, which the original is not. It now uses the opening’s even figure over the A3–A4 tremolo.</li>
-      <li><strong>A louder peak.</strong> Bar 40 went from <em>ff</em> to <em>fff</em>.</li>
-      <li><strong>An unstretched last page.</strong> The last page’s lines now sit as close together as on the full pages, leaving the bottom of the page empty instead of spreading the lines out.</li>
-    </ul>
-  </div>
-  <figure class="wide">
-    <div class="frame pair">
-      <p class="label">Part F in the video</p>
-      <img src="img/system-15.png" width="1186" height="289" alt="Part F, bars 66 to 71, as printed in the video">
-      <p class="label">Part F in the final score</p>
-      <img src="img/score-bars-66-71.png" width="1560" height="325" alt="Part F in the final score: the G, F sharp, E figure in even notes over the A3 to A4 tremolo, fading from ppp to pppp under one held pedal">
-    </div>
-    <figcaption><strong>Part F, before and after.</strong> In the video only bar 66 is written out, a dotted figure over half notes, and the pianist improvises the rest. The final score brings back the opening’s texture: the G–F♯–E figure in even notes over the A3–A4 tremolo, written out in every bar, fading from <em>ppp</em> to <em>pppp</em> under one held pedal.</figcaption>
-  </figure>
-  <div class="col">
-    <p>Last, Devon asked for the version not to be labelled as an “orchestral feel” variant: <q>This is just THE version.</q> Devon then made the final touches by hand in MuseScore: the credit lines, the dynamics of the climb to bar 40, and the choice of Muse Keys’ “Soft Piano” sound. The build script now refuses to overwrite a score that has been edited in MuseScore, so those touches can’t be lost to a rebuild.</p>
-  </div>
-</section>
 
 <section id="final">
   <div class="col">
-    <p class="step">Step 10</p>
+    <p class="step">Step 8</p>
     <h2>The final score</h2>
     <p>Three pages, 71 numbered bars plus the four extra intro bars, in MuseScore, PDF, MusicXML and MIDI. The melody and harmony are Joseph Weidinger’s arrangement as played in the video. What changed is how the piece breathes: where it is quiet, where it is heavy, how long it rings, and when it slows down.</p>
   </div>
